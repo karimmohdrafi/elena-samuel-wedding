@@ -391,7 +391,7 @@ export default function App() {
           Elena Gladys
         </motion.h1>
 
-        <motion.p
+        {/* <motion.p
           initial={{ opacity: 0 }}
           animate={opened ? { opacity: 1 } : {}}
           transition={{ delay: 1.6, duration: 1 }}
@@ -403,7 +403,7 @@ export default function App() {
           }}
         >
           Touch or tap anywhere for rose petals
-        </motion.p>
+        </motion.p> */}
 
         {/* Slowly Forming Animated Button */}
         <motion.button
