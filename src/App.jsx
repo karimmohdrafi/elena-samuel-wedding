@@ -294,7 +294,7 @@ export default function App() {
               </span>
             </motion.button>
 
-            <p
+            {/* <p
               className="font-editorial"
               style={{
                 marginTop: 28,
@@ -304,7 +304,7 @@ export default function App() {
               }}
             >
               Samuel Deniro &amp; Elena Gladys
-            </p>
+            </p> */}
           </motion.div>
         )}
       </AnimatePresence>
