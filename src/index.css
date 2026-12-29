@@ -1,11 +1,11 @@
 :root {
-  --bg-deep: #060913;
-  --bg-mid: #0e1526;
-  --gold-light: #fae7c3;
-  --gold-main: #d6a85f;
-  --gold-dark: #8e6728;
-  --text-light: #fbf8f3;
-  --text-muted: rgba(251, 248, 243, 0.72);
+  --bg-void: #05070d;
+  --bg-navy: #0b1120;
+  --gold-bright: #fff0cc;
+  --gold-main: #d8ae63;
+  --gold-deep: #8c6424;
+  --ivory: #fbf7f0;
+  --muted: rgba(251, 247, 240, 0.72);
 }
 
 * {
@@ -17,9 +17,9 @@
 
 /* Complete scrollbar hide */
 html, body {
-  background: var(--bg-deep);
-  color: var(--text-light);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg-void);
+  color: var(--ivory);
+  font-family: 'Montserrat', sans-serif;
   overflow-x: hidden;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -32,38 +32,49 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-.royal-app {
+.luxury-canvas {
   position: relative;
   min-height: 100vh;
   width: 100%;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 50% -10%, rgba(214, 168, 95, 0.16), transparent 52%),
-    radial-gradient(circle at 90% 60%, rgba(198, 40, 40, 0.08), transparent 45%),
-    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 50%, var(--bg-deep) 100%);
+    radial-gradient(circle at 50% -5%, rgba(216, 174, 99, 0.2), transparent 55%),
+    radial-gradient(circle at 85% 55%, rgba(190, 45, 85, 0.08), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(216, 174, 99, 0.1), transparent 50%),
+    linear-gradient(180deg, var(--bg-void) 0%, var(--bg-navy) 50%, var(--bg-void) 100%);
 }
 
 /* Fonts */
-.script-font {
-  font-family: 'Allura', cursive;
+.font-royal-cursive {
+  font-family: 'Pinyon Script', cursive;
   font-weight: 400;
 }
 
-.editorial-font {
-  font-family: 'Bodoni Moda', serif;
+.font-editorial {
+  font-family: 'Cormorant Garamond', serif;
 }
 
-.gold-shimmer {
-  background: linear-gradient(120deg, #b88a3e 0%, #fae7c3 35%, #d6a85f 65%, #fae7c3 100%);
-  background-size: 200% auto;
+/* Shimmering Metallic Gold Text */
+.gold-foil {
+  background: linear-gradient(
+    115deg,
+    #9e732c 0%,
+    #fff0cc 28%,
+    #d8ae63 52%,
+    #fff5dc 75%,
+    #9e732c 100%
+  );
+  background-size: 240% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: shimmer 5s linear infinite;
+  animation: foilShine 6s linear infinite;
 }
 
-@keyframes shimmer {
-  to { background-position: 200% center; }
+@keyframes foilShine {
+  to {
+    background-position: 240% center;
+  }
 }
 
 /* Opening Gate */
@@ -75,32 +86,57 @@ body::-webkit-scrollbar {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at center, #131c31 0%, #05070e 100%);
+  background: radial-gradient(circle at center, #131c33 0%, #04060c 100%);
   padding: 24px;
   text-align: center;
 }
 
 .wax-seal-btn {
-  width: 120px;
-  height: 120px;
+  position: relative;
+  width: 128px;
+  height: 128px;
   border-radius: 50%;
-  border: 2px solid rgba(250, 231, 195, 0.72);
-  background: radial-gradient(circle at 35% 30%, #e5be78, #8a6222);
-  color: #16110a;
+  border: 2px solid rgba(255, 240, 204, 0.78);
+  background: radial-gradient(circle at 32% 28%, #f0ca7d, #8c6424 72%, #5c3f11 100%);
+  color: #161006;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 0 42px rgba(214, 168, 95, 0.45), inset 0 0 18px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    0 0 48px rgba(216, 174, 99, 0.5),
+    inset 0 0 18px rgba(0, 0, 0, 0.35);
 }
 
-/* Ambient Gold Sparks */
-.sparks-layer {
+/* Ambient Golden Light Rays */
+.celestial-rays {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
+  background: conic-gradient(
+    from 180deg at 50% -8%,
+    transparent 0deg,
+    rgba(255, 240, 204, 0.08) 18deg,
+    transparent 38deg,
+    rgba(216, 174, 99, 0.07) 58deg,
+    transparent 82deg
+  );
+  animation: rayBreath 9s ease-in-out infinite alternate;
+}
+
+@keyframes rayBreath {
+  0% { opacity: 0.45; transform: scale(1); }
+  100% { opacity: 0.9; transform: scale(1.06); }
+}
+
+/* Floating Gold Sparks */
+.sparks-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
   overflow: hidden;
 }
 
@@ -108,19 +144,19 @@ body::-webkit-scrollbar {
   position: absolute;
   bottom: -12px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff8e3, #d6a85f);
-  box-shadow: 0 0 8px rgba(214, 168, 95, 0.85);
-  animation: sparkRise linear infinite;
+  background: radial-gradient(circle, #fff8e6, #d8ae63);
+  box-shadow: 0 0 10px rgba(216, 174, 99, 0.85);
+  animation: sparkFloat linear infinite;
 }
 
-@keyframes sparkRise {
+@keyframes sparkFloat {
   0% { transform: translateY(0) translateX(0); opacity: 0; }
-  25% { opacity: 0.85; }
-  75% { opacity: 0.55; }
-  100% { transform: translateY(-110vh) translateX(16px); opacity: 0; }
+  25% { opacity: 0.9; }
+  75% { opacity: 0.5; }
+  100% { transform: translateY(-110vh) translateX(20px); opacity: 0; }
 }
 
-/* Rose Pink & Red Petals Overlay */
+/* Rose Pink & Crimson Petals Overlay */
 .petals-layer {
   position: fixed;
   inset: 0;
@@ -132,12 +168,31 @@ body::-webkit-scrollbar {
 .petal-chip {
   position: absolute;
   width: 15px;
-  height: 21px;
+  height: 22px;
   border-radius: 82% 14% 82% 14%;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
-/* Sections */
+/* Hero Section */
+.hero-section {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+.halo-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Content Sections */
 .content-section {
   position: relative;
   z-index: 10;
@@ -151,37 +206,24 @@ body::-webkit-scrollbar {
   text-align: center;
 }
 
-.hero-section {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 28px 20px;
-  position: relative;
-  z-index: 10;
-  text-align: center;
-}
-
-/* Clean Animated Grace Card */
-.grace-card {
+/* Animated Grace / Blessing Card */
+.blessing-card {
   position: relative;
   width: 100%;
-  max-width: 560px;
-  padding: 46px 26px;
-  border-radius: 20px;
-  background: rgba(14, 21, 38, 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(214, 168, 95, 0.32);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
+  max-width: 580px;
+  padding: 48px 26px;
+  border-radius: 22px;
+  background: rgba(11, 17, 32, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(216, 174, 99, 0.36);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.58), inset 0 0 28px rgba(216, 174, 99, 0.06);
 }
 
 .corner-mark {
   position: absolute;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-color: var(--gold-main);
   border-style: solid;
   pointer-events: none;
@@ -191,26 +233,31 @@ body::-webkit-scrollbar {
 .bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
 .br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
 
-/* Completely Redesigned Reception Box */
-.reception-panel {
+/* Event Panels (Holy Matrimony & Reception) */
+.event-panel {
   width: 100%;
   max-width: 580px;
   border-radius: 24px;
   overflow: hidden;
-  border: 1px solid rgba(214, 168, 95, 0.38);
-  background: linear-gradient(165deg, rgba(19, 28, 49, 0.85), rgba(9, 13, 24, 0.92));
-  backdrop-filter: blur(16px);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(216, 174, 99, 0.42);
+  background: linear-gradient(165deg, rgba(16, 24, 44, 0.88), rgba(7, 10, 19, 0.94));
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.65);
 }
 
-.reception-header {
-  padding: 26px 20px 20px;
-  border-bottom: 1px solid rgba(214, 168, 95, 0.2);
-  background: linear-gradient(90deg, rgba(214, 168, 95, 0.08), rgba(214, 168, 95, 0.16), rgba(214, 168, 95, 0.08));
+.event-header {
+  padding: 28px 20px 22px;
+  border-bottom: 1px solid rgba(216, 174, 99, 0.22);
+  background: linear-gradient(
+    90deg,
+    rgba(216, 174, 99, 0.06),
+    rgba(216, 174, 99, 0.16),
+    rgba(216, 174, 99, 0.06)
+  );
 }
 
-.reception-body {
-  padding: 28px 20px 32px;
+.event-body {
+  padding: 28px 20px 34px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -225,10 +272,10 @@ body::-webkit-scrollbar {
 }
 
 .info-pill {
-  padding: 14px 10px;
+  padding: 15px 10px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(214, 168, 95, 0.22);
+  border: 1px solid rgba(216, 174, 99, 0.24);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -244,9 +291,9 @@ body::-webkit-scrollbar {
   text-decoration: none;
   padding: 22px 16px;
   border-radius: 18px;
-  border: 1px solid rgba(250, 231, 195, 0.42);
-  background: linear-gradient(145deg, rgba(214, 168, 95, 0.14), rgba(14, 21, 38, 0.6));
-  color: var(--text-light);
+  border: 1px solid rgba(255, 240, 204, 0.45);
+  background: linear-gradient(145deg, rgba(216, 174, 99, 0.14), rgba(11, 17, 32, 0.65));
+  color: var(--ivory);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
@@ -264,25 +311,26 @@ body::-webkit-scrollbar {
 }
 
 .timer-cell {
-  border: 1px solid rgba(214, 168, 95, 0.3);
+  border: 1px solid rgba(216, 174, 99, 0.32);
   border-radius: 14px;
   padding: 12px 4px;
   background: rgba(255, 255, 255, 0.025);
 }
 
 .timer-val {
-  font-family: 'Bodoni Moda', serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1;
 }
 
 .timer-lbl {
-  font-size: 0.65rem;
-  letter-spacing: 1.4px;
+  font-size: 0.62rem;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
-  margin-top: 2px;
+  color: var(--muted);
+  margin-top: 4px;
 }
 
 /* Buttons */
@@ -291,39 +339,37 @@ body::-webkit-scrollbar {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 13px 28px;
+  padding: 14px 30px;
   border-radius: 999px;
-  border: 1px solid rgba(250, 231, 195, 0.6);
-  background: linear-gradient(135deg, #d6a85f, #8e6728);
+  border: 1px solid rgba(255, 240, 204, 0.65);
+  background: linear-gradient(135deg, #d8ae63, #8c6424);
   color: #090c14;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(214, 168, 95, 0.3);
+  box-shadow: 0 12px 32px rgba(216, 174, 99, 0.35);
 }
 
 .btn-save-date {
-  position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 14px 30px;
+  padding: 14px 32px;
   border-radius: 999px;
-  border: 1px solid rgba(250, 231, 195, 0.72);
-  background: linear-gradient(120deg, #b88a3e, #fae7c3, #d6a85f);
-  background-size: 200% auto;
+  border: 1px solid rgba(255, 240, 204, 0.75);
+  background: linear-gradient(120deg, #9e732c, #fff0cc, #d8ae63);
+  background-size: 220% auto;
   color: #090c14;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 10px 30px rgba(214, 168, 95, 0.35);
-  animation: shimmer 4s linear infinite;
+  box-shadow: 0 12px 34px rgba(216, 174, 99, 0.38);
+  animation: foilShine 4s linear infinite;
 }
 
 @media (max-width: 480px) {

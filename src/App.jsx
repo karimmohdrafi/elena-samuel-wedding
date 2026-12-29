@@ -29,126 +29,14 @@ function CrossSymbol({ size = 28 }) {
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#fae7c3"
+      stroke="#fff0cc"
       strokeWidth="1.4"
       strokeLinecap="round"
+      style={{ filter: 'drop-shadow(0 0 10px rgba(216, 174, 99, 0.7))' }}
     >
       <line x1="12" y1="2" x2="12" y2="22" />
       <line x1="6" y1="8.5" x2="18" y2="8.5" />
     </svg>
-  );
-}
-
-function CoupleLookingAnimation({ opened }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9, y: 10 }}
-      animate={opened ? { opacity: 1, scale: 1, y: 0 } : {}}
-      transition={{ delay: 0.2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-      style={{
-        position: 'relative',
-        width: 260,
-        height: 150,
-        display: 'flex',
-        alignItems: 'flex-end',
-        justifyContent: 'center',
-        marginBottom: 8,
-      }}
-    >
-      {/* Soft Golden Backlight Glow */}
-      <motion.div
-        animate={{ opacity: [0.35, 0.65, 0.35], scale: [0.94, 1.05, 0.94] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        style={{
-          position: 'absolute',
-          bottom: 10,
-          width: 170,
-          height: 110,
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(214, 168, 95, 0.35) 0%, transparent 72%)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* Glowing Heart between them */}
-      <motion.div
-        animate={{ y: [0, -7, 0], opacity: [0.7, 1, 0.7], scale: [0.95, 1.15, 0.95] }}
-        transition={{ delay: 2.2, duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ position: 'absolute', top: 32, zIndex: 3 }}
-      >
-        <Heart size={16} fill="#e5be78" color="#fae7c3" />
-      </motion.div>
-
-      {/* Groom (Left - slow graceful walk toward Bride) */}
-      <motion.svg
-        width="82"
-        height="130"
-        viewBox="0 0 90 145"
-        initial={{ x: -55, opacity: 0 }}
-        animate={opened ? { x: 8, opacity: 1 } : {}}
-        transition={{ delay: 0.4, duration: 4.2, ease: [0.25, 0.85, 0.35, 1] }}
-        style={{ overflow: 'visible', filter: 'drop-shadow(0 0 10px rgba(214,168,95,0.4))' }}
-      >
-        <circle cx="48" cy="24" r="13.5" fill="#131c31" stroke="#fae7c3" strokeWidth="1.5" />
-        <path d="M34 22 C36 8, 60 7, 61 20 C54 15, 42 15, 34 22 Z" fill="#fae7c3" />
-        <path
-          d="M36 42 L58 42 L70 58 L64 138 L30 138 L24 58 Z"
-          fill="#0c1220"
-          stroke="#d6a85f"
-          strokeWidth="1.5"
-        />
-        <path d="M43 42 L52 42 L48 64 Z" fill="#fae7c3" opacity="0.85" />
-        <path
-          d="M62 60 Q78 72 82 86"
-          stroke="#d6a85f"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          fill="none"
-        />
-      </motion.svg>
-
-      {/* Bride (Right - slow graceful walk toward Groom) */}
-      <motion.svg
-        width="88"
-        height="130"
-        viewBox="0 0 95 145"
-        initial={{ x: 55, opacity: 0 }}
-        animate={opened ? { x: -8, opacity: 1 } : {}}
-        transition={{ delay: 0.4, duration: 4.2, ease: [0.25, 0.85, 0.35, 1] }}
-        style={{ overflow: 'visible', filter: 'drop-shadow(0 0 10px rgba(250,231,195,0.4))' }}
-      >
-        <motion.path
-          d="M46 14 Q76 22 86 78 Q68 58 54 44 Z"
-          fill="rgba(250, 231, 195, 0.22)"
-          stroke="#fae7c3"
-          strokeWidth="1"
-          animate={{
-            d: [
-              'M46 14 Q76 22 86 78 Q68 58 54 44 Z',
-              'M46 14 Q82 25 90 74 Q70 56 54 44 Z',
-              'M46 14 Q76 22 86 78 Q68 58 54 44 Z',
-            ],
-          }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <circle cx="44" cy="27" r="12.5" fill="#131c31" stroke="#fae7c3" strokeWidth="1.5" />
-        <circle cx="56" cy="22" r="5" fill="#fae7c3" opacity="0.9" />
-        <path
-          d="M34 44 L54 44 L62 76 L80 138 L16 138 L32 76 Z"
-          fill="rgba(250, 231, 195, 0.14)"
-          stroke="#fae7c3"
-          strokeWidth="1.5"
-        />
-        <path d="M33 74 Q46 79 60 74" stroke="#d6a85f" strokeWidth="2" fill="none" />
-        <path
-          d="M33 60 Q18 72 13 86"
-          stroke="#fae7c3"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-          fill="none"
-        />
-      </motion.svg>
-    </motion.div>
   );
 }
 
@@ -162,10 +50,10 @@ export default function App() {
 
   const sparks = useMemo(
     () =>
-      Array.from({ length: 22 }, (_, i) => ({
+      Array.from({ length: 24 }, (_, i) => ({
         id: i,
         left: `${Math.random() * 100}%`,
-        size: 2 + Math.random() * 3.5,
+        size: 2 + Math.random() * 3.8,
         dur: 9 + Math.random() * 9,
         delay: Math.random() * 7,
       })),
@@ -191,23 +79,23 @@ export default function App() {
     const batch = Date.now() + Math.random();
     const list = Array.from({ length: count }, (_, i) => {
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.7;
-      const dist = 45 + Math.random() * 95;
+      const dist = 45 + Math.random() * 105;
       return {
         id: `${batch}-${i}`,
         x,
         y,
         dx: Math.cos(angle) * dist,
-        dy: Math.sin(angle) * dist + 75,
+        dy: Math.sin(angle) * dist + 78,
         rot: Math.random() * 360,
-        scale: 0.7 + Math.random() * 0.6,
+        scale: 0.7 + Math.random() * 0.65,
         bg: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
-        dur: 1.4 + Math.random() * 0.7,
+        dur: 1.4 + Math.random() * 0.75,
       };
     });
     setPetals((prev) => [...prev.slice(-45), ...list]);
     setTimeout(() => {
       setPetals((prev) => prev.filter((p) => !p.id.startsWith(`${batch}-`)));
-    }, 2200);
+    }, 2250);
   }, []);
 
   const handlePointerDown = (e) => {
@@ -226,41 +114,57 @@ export default function App() {
 
   const handleOpen = (e) => {
     e.stopPropagation();
-    spawnPetals(window.innerWidth / 2, window.innerHeight / 2, 16);
-    setOpened(true);
+    spawnPetals(window.innerWidth / 2, window.innerHeight / 2, 18);
 
-    // Auto-play looping background music on wax seal open
-    if (audioRef.current) {
-      audioRef.current.volume = 0.6;
-      audioRef.current.play().catch(() => {});
+    // Direct user gesture lo background music auto-play & loop start
+    const audio = audioRef.current;
+    if (audio) {
+      audio.loop = true;
+      audio.volume = 0.65;
+      audio.currentTime = 0;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            setIsMuted(false);
+          })
+          .catch(() => {
+            setIsMuted(true);
+          });
+      }
     }
+
+    setOpened(true);
   };
 
   const toggleMusic = (e) => {
     e.stopPropagation();
-    if (!audioRef.current) return;
-    if (isMuted) {
-      audioRef.current.play().catch(() => {});
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isMuted || audio.paused) {
+      audio.play().catch(() => {});
       setIsMuted(false);
     } else {
-      audioRef.current.pause();
+      audio.pause();
       setIsMuted(true);
     }
   };
 
-  const mapsUrl =
+  const cathedralMapsUrl =
+    'https://www.google.com/maps/search/?api=1&query=C.S.I+Epiphany+Cathedral+Dornakal';
+  const receptionMapsUrl =
     'https://www.google.com/maps/search/?api=1&query=Raghupathi+Reddy+Gardens+Navipet+Nizamabad';
   const calendarUrl =
-    'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Elena+Gladys+%26+Samuel+Deniro+Wedding+Reception&dates=20270113T060000Z/20270113T090000Z&location=Raghupathi+Reddy+Gardens,+Navipet,+Nizamabad&details=By+His+Grace,+For+His+Glory.+Wedding+Reception+at+11:30+AM.';
+    'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Samuel+Deniro+%26+Elena+Gladys+Wedding+Reception&dates=20270113T060000Z/20270113T090000Z&location=Raghupathi+Reddy+Gardens,+Navipet,+Nizamabad&details=By+His+Grace,+For+His+Glory.+Wedding+Reception+at+11:30+AM.';
 
   return (
     <div
-      className="royal-app"
+      className="luxury-canvas"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
     >
-      {/* Looping Background Music (Save your MP3 as public/music.mp3) */}
-      <audio ref={audioRef} src="/music.mp3" loop preload="auto" />
+      {/* Looping Background Music (Save MP3 as public/music.mp3) */}
+      <audio ref={audioRef} src="/music.mp3" loop preload="auto" playsInline />
 
       {/* Top-Right Music Toggle Button */}
       {opened && (
@@ -275,10 +179,10 @@ export default function App() {
             width: 42,
             height: 42,
             borderRadius: '50%',
-            border: '1px solid rgba(250, 231, 195, 0.5)',
-            background: 'rgba(14, 21, 38, 0.72)',
+            border: '1px solid rgba(255, 240, 204, 0.5)',
+            background: 'rgba(11, 17, 32, 0.72)',
             backdropFilter: 'blur(8px)',
-            color: '#fae7c3',
+            color: '#fff0cc',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -289,7 +193,8 @@ export default function App() {
         </button>
       )}
 
-      {/* Ambient Gold Sparks */}
+      {/* Ambient Light Rays & Gold Sparks */}
+      <div className="celestial-rays" />
       <div className="sparks-layer">
         {sparks.map((s) => (
           <span
@@ -306,7 +211,7 @@ export default function App() {
         ))}
       </div>
 
-      {/* Rose Pink & Red Petals */}
+      {/* Rose Pink & Crimson Red Petals */}
       <div className="petals-layer">
         <AnimatePresence>
           {petals.map((p) => (
@@ -335,26 +240,26 @@ export default function App() {
           <motion.div
             className="gate-overlay"
             initial={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 1.06 }}
-            transition={{ duration: 0.85 }}
+            exit={{ opacity: 0, scale: 1.08 }}
+            transition={{ duration: 0.9 }}
           >
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
-              style={{ marginBottom: 18 }}
+              style={{ marginBottom: 20 }}
             >
-              <CrossSymbol size={30} />
+              <CrossSymbol size={32} />
             </motion.div>
 
             <p
-              className="editorial-font"
+              className="font-editorial"
               style={{
-                fontSize: '0.82rem',
-                letterSpacing: '4px',
+                fontSize: '0.95rem',
+                letterSpacing: '5px',
                 textTransform: 'uppercase',
                 color: 'var(--gold-main)',
-                marginBottom: 26,
+                marginBottom: 28,
               }}
             >
               Wedding Invitation
@@ -366,117 +271,167 @@ export default function App() {
               animate={{ scale: [1, 1.07, 1] }}
               transition={{ duration: 2.3, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <span className="script-font" style={{ fontSize: '2.4rem', lineHeight: 1 }}>
-                E &amp; S
+              <span
+                style={{
+                  fontFamily: "'Cinzel Decorative', serif",
+                  fontSize: '1.65rem',
+                  fontWeight: 700,
+                  letterSpacing: '1px',
+                  lineHeight: 1.1,
+                }}
+              >
+                S &amp; E
               </span>
-              <span style={{ fontSize: '0.58rem', letterSpacing: '2px', fontWeight: 600, marginTop: 4 }}>
+              <span
+                style={{
+                  fontSize: '0.58rem',
+                  letterSpacing: '2.2px',
+                  fontWeight: 600,
+                  marginTop: 6,
+                }}
+              >
                 TAP TO OPEN
               </span>
             </motion.button>
 
-            {/* <p style={{ marginTop: 26, fontSize: '0.96rem', color: 'var(--text-muted)' }}>
-              Elena Gladys &amp; Samuel Deniro
-            </p> */}
+            <p
+              className="font-editorial"
+              style={{
+                marginTop: 28,
+                fontSize: '1.15rem',
+                fontStyle: 'italic',
+                color: 'var(--muted)',
+              }}
+            >
+              Samuel Deniro &amp; Elena Gladys
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* ================= HERO SCREEN ================= */}
+      {/* ================= CINEMATIC LUXURY HERO ================= */}
       <section className="hero-section">
         <motion.div
+          className="halo-ring"
           animate={{ rotate: 360 }}
-          transition={{ duration: 55, repeat: Infinity, ease: 'linear' }}
+          transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
           style={{
-            position: 'absolute',
-            width: 'min(88vw, 440px)',
-            height: 'min(88vw, 440px)',
-            borderRadius: '50%',
-            border: '1px dashed rgba(214, 168, 95, 0.25)',
-            pointerEvents: 'none',
+            width: 'min(90vw, 460px)',
+            height: 'min(90vw, 460px)',
+            border: '1px dashed rgba(216, 174, 99, 0.28)',
+          }}
+        />
+        <motion.div
+          className="halo-ring"
+          animate={{ rotate: -360, scale: [1, 1.04, 1] }}
+          transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+          style={{
+            width: 'min(74vw, 375px)',
+            height: 'min(74vw, 375px)',
+            border: '1px solid rgba(255, 240, 204, 0.14)',
           }}
         />
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.7 }}
+          initial={{ opacity: 0, scale: 0.6 }}
           animate={opened ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 1.1 }}
-          style={{ marginBottom: 6 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          style={{ marginBottom: 18 }}
         >
-          <CrossSymbol size={24} />
+          <CrossSymbol size={30} />
         </motion.div>
 
-        {/* Slow Bridegroom & Bride Looking at Each Other Animation */}
-        <CoupleLookingAnimation opened={opened} />
-
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={opened ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.25, duration: 0.9 }}
+        {/* Groom Name — Luxury Cursive */}
+        <motion.h1
+          initial={{ opacity: 0, y: 26, letterSpacing: '3px' }}
+          animate={opened ? { opacity: 1, y: 0, letterSpacing: '0px' } : {}}
+          transition={{ delay: 0.35, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+          className="font-royal-cursive gold-foil"
           style={{
-            fontSize: '0.76rem',
-            letterSpacing: '4px',
-            textTransform: 'uppercase',
-            color: 'var(--gold-main)',
-            marginBottom: 12,
+            fontSize: 'clamp(3.3rem, 12.5vw, 5.6rem)',
+            lineHeight: 1.05,
+            padding: '0 10px',
           }}
         >
-          Wedding Reception
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={opened ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.5, duration: 1.1 }}
-          className="script-font gold-shimmer"
-          style={{ fontSize: 'clamp(3.6rem, 13.5vw, 6.2rem)', lineHeight: 1.08 }}
-        >
-          Elena &amp; Samuel
+          Samuel Deniro
         </motion.h1>
 
-        {/* <motion.p
+        {/* Divider with Ampersand */}
+        <motion.div
+          initial={{ opacity: 0, scaleX: 0 }}
+          animate={opened ? { opacity: 1, scaleX: 1 } : {}}
+          transition={{ delay: 0.85, duration: 1 }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 16,
+            margin: '4px 0',
+          }}
+        >
+          <span style={{ height: 1, width: 48, background: 'rgba(216,174,99,0.55)' }} />
+          <span className="font-royal-cursive" style={{ fontSize: '2.3rem', color: 'var(--gold-bright)' }}>
+            &amp;
+          </span>
+          <span style={{ height: 1, width: 48, background: 'rgba(216,174,99,0.55)' }} />
+        </motion.div>
+
+        {/* Bride Name — Luxury Cursive */}
+        <motion.h1
+          initial={{ opacity: 0, y: 26, letterSpacing: '3px' }}
+          animate={opened ? { opacity: 1, y: 0, letterSpacing: '0px' } : {}}
+          transition={{ delay: 1.05, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+          className="font-royal-cursive gold-foil"
+          style={{
+            fontSize: 'clamp(3.3rem, 12.5vw, 5.6rem)',
+            lineHeight: 1.05,
+            padding: '0 10px',
+          }}
+        >
+          Elena Gladys
+        </motion.h1>
+
+        <motion.p
           initial={{ opacity: 0 }}
           animate={opened ? { opacity: 1 } : {}}
-          transition={{ delay: 0.9, duration: 1 }}
-          style={{ marginTop: 12, fontSize: '0.92rem', color: 'var(--text-muted)' }}
+          transition={{ delay: 1.6, duration: 1 }}
+          style={{
+            marginTop: 14,
+            fontSize: '0.88rem',
+            letterSpacing: '1.2px',
+            color: 'var(--muted)',
+          }}
         >
-          Touch or tap screen for rose petals
-        </motion.p> */}
+          Touch or tap anywhere for rose petals
+        </motion.p>
 
-        {/* Slowly Forming Animated Scroll Invitation Button */}
+        {/* Slowly Forming Animated Button */}
         <motion.button
-          initial={{ opacity: 0, y: 26, scale: 0.9 }}
-          animate={
-            opened
-              ? {
-                  opacity: 1,
-                  y: [0, 6, 0],
-                  scale: 1,
-                }
-              : {}
-          }
+          initial={{ opacity: 0, y: 28, scale: 0.92 }}
+          animate={opened ? { opacity: 1, y: [0, 6, 0], scale: 1 } : {}}
           transition={{
-            opacity: { delay: 1.3, duration: 1.6 },
-            scale: { delay: 1.3, duration: 1.4 },
-            y: { delay: 2.6, duration: 2.6, repeat: Infinity, ease: 'easeInOut' },
+            opacity: { delay: 1.9, duration: 1.4 },
+            scale: { delay: 1.9, duration: 1.2 },
+            y: { delay: 3.1, duration: 2.6, repeat: Infinity, ease: 'easeInOut' },
           }}
           className="btn-scroll-slow"
-          style={{ marginTop: 34 }}
+          style={{ marginTop: 28 }}
           onClick={(e) => {
             e.stopPropagation();
-            document.getElementById('grace-section')?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('invitation-message')?.scrollIntoView({ behavior: 'smooth' });
           }}
         >
-          Scroll Invitation <ChevronDown size={16} />
+          Read Our Invitation <ChevronDown size={16} />
         </motion.button>
       </section>
 
-      {/* ================= CLEAN ANIMATED BY HIS GRACE BOX ================= */}
-      <section id="grace-section" className="content-section">
+      {/* ================= PSALM 127:1 & INVITATION MESSAGE ================= */}
+      <section id="invitation-message" className="content-section">
         <motion.div
-          className="grace-card"
+          className="blessing-card"
           initial={{ opacity: 0, y: 42, scale: 0.95 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="corner-mark tl" />
@@ -484,116 +439,294 @@ export default function App() {
           <span className="corner-mark bl" />
           <span className="corner-mark br" />
 
-          <motion.h2
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.25, duration: 0.9 }}
-            className="editorial-font gold-shimmer"
+          <p
+            className="font-editorial"
             style={{
-              fontSize: 'clamp(2rem, 7vw, 2.9rem)',
-              lineHeight: 1.25,
-              fontWeight: 600,
+              fontSize: '1.3rem',
+              fontStyle: 'italic',
+              lineHeight: 1.6,
+              color: 'var(--gold-bright)',
             }}
           >
-            By His Grace,
-            <br />
-            For His Glory
-          </motion.h2>
-
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.45, duration: 0.8 }}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 14,
-              margin: '20px 0',
-            }}
-          >
-            <span style={{ height: 1, width: 48, background: 'rgba(214,168,95,0.55)' }} />
-            <Heart size={15} fill="#d6a85f" color="#d6a85f" />
-            <span style={{ height: 1, width: 48, background: 'rgba(214,168,95,0.55)' }} />
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.6, duration: 1 }}
-            className="editorial-font"
-            style={{ fontSize: '1.16rem', fontStyle: 'italic', lineHeight: 1.7, color: 'var(--text-light)' }}
-          >
-            United in God’s love and blessed by His everlasting grace, two lives begin a sacred
-            journey together.
-          </motion.p>
+            “Unless the Lord builds the house, they labour in vain who build it.”
+          </p>
           <p
             style={{
-              marginTop: 12,
-              fontSize: '0.76rem',
+              marginTop: 6,
+              fontSize: '0.72rem',
               letterSpacing: '2.5px',
               textTransform: 'uppercase',
               color: 'var(--gold-main)',
             }}
           >
-            — Mark 10:9
+            – Psalm 127:1
           </p>
-        </motion.div>
-      </section>
 
-      {/* ================= COUPLE NAMES ================= */}
-      <section className="content-section">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 1 }}
-        >
-          <p
+          <div
             style={{
-              fontSize: '0.74rem',
-              letterSpacing: '3.5px',
-              textTransform: 'uppercase',
-              color: 'var(--gold-main)',
-              marginBottom: 12,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 14,
+              margin: '24px 0',
             }}
           >
-            Together With Their Families
-          </p>
-
-          <h3 className="script-font gold-shimmer" style={{ fontSize: 'clamp(3.3rem, 12vw, 5.4rem)', lineHeight: 1.1 }}>
-            Elena Gladys
-          </h3>
-          <p className="editorial-font" style={{ fontSize: '1.1rem', fontStyle: 'italic', color: 'var(--text-muted)' }}>
-            (Dayana)
-          </p>
-
-          <div className="script-font" style={{ fontSize: '2.8rem', color: 'var(--gold-main)', margin: '4px 0' }}>
-            &amp;
+            <span style={{ height: 1, width: 48, background: 'rgba(216,174,99,0.45)' }} />
+            <Heart size={14} fill="#d8ae63" color="#d8ae63" />
+            <span style={{ height: 1, width: 48, background: 'rgba(216,174,99,0.45)' }} />
           </div>
 
-          <h3 className="script-font gold-shimmer" style={{ fontSize: 'clamp(3.3rem, 12vw, 5.4rem)', lineHeight: 1.1 }}>
-            Samuel Deniro
-          </h3>
+          <p
+            style={{
+              fontSize: '0.93rem',
+              lineHeight: 1.85,
+              color: 'var(--ivory)',
+              opacity: 0.92,
+            }}
+          >
+            With hearts filled with gratitude and humble thanksgiving to our God, who makes all
+            things beautiful in His perfect time, we joyfully invite our beloved family and
+            cherished friends to grace the sacred occasion of the Holy Matrimony of
+          </p>
+
+          <div style={{ margin: '26px 0' }}>
+            <h2
+              className="font-royal-cursive gold-foil"
+              style={{
+                fontSize: 'clamp(2.8rem, 10vw, 4.2rem)',
+                lineHeight: 1.15,
+              }}
+            >
+              Samuel Deniro
+            </h2>
+            <div
+              className="font-royal-cursive"
+              style={{ fontSize: '2.2rem', color: 'var(--gold-main)', lineHeight: 1.1 }}
+            >
+              &amp;
+            </div>
+            <h2
+              className="font-royal-cursive gold-foil"
+              style={{
+                fontSize: 'clamp(2.8rem, 10vw, 4.2rem)',
+                lineHeight: 1.15,
+              }}
+            >
+              Elena Gladys
+            </h2>
+          </div>
+
+          <p
+            style={{
+              fontSize: '0.92rem',
+              lineHeight: 1.85,
+              color: 'var(--ivory)',
+              opacity: 0.9,
+            }}
+          >
+            By His abundant grace and unfailing faithfulness, our lives are brought together to
+            begin a beautiful journey in the covenant of marriage, with Jesus Christ as the
+            foundation and centre of our lives.
+          </p>
+
+          <p
+            style={{
+              marginTop: 14,
+              fontSize: '0.92rem',
+              lineHeight: 1.85,
+              color: 'var(--muted)',
+            }}
+          >
+            Your gracious presence, heartfelt blessings and prayers will make this occasion even
+            more meaningful.
+          </p>
+
+          <p
+            className="font-editorial gold-foil"
+            style={{
+              marginTop: 22,
+              fontSize: '1.35rem',
+              fontStyle: 'italic',
+              letterSpacing: '0.8px',
+            }}
+          >
+            By His Grace, For His Glory.
+          </p>
         </motion.div>
       </section>
 
-      {/* ================= REDESIGNED WEDDING RECEPTION PANEL ================= */}
-      <section className="content-section" style={{ paddingBottom: 90 }}>
+      {/* ================= HOLY MATRIMONY BOX ================= */}
+      <section className="content-section">
         <motion.div
-          className="reception-panel"
+          className="event-panel"
           initial={{ opacity: 0, y: 45 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 1 }}
         >
-          <div className="reception-header">
+          <div className="event-header">
+            <CrossSymbol size={22} />
+            <h3
+              className="font-editorial gold-foil"
+              style={{
+                fontSize: 'clamp(1.75rem, 6vw, 2.3rem)',
+                letterSpacing: '3px',
+                marginTop: 8,
+                fontWeight: 600,
+              }}
+            >
+              HOLY MATRIMONY
+            </h3>
+          </div>
+
+          <div className="event-body">
+            <div className="info-strip">
+              <div className="info-pill">
+                <Calendar size={18} color="#d8ae63" />
+                <span style={{ fontSize: '0.66rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-main)' }}>
+                  Date
+                </span>
+                <span className="font-editorial" style={{ fontSize: '1.12rem', fontWeight: 600 }}>
+                  MONDAY 11 JANUARY 2027
+                </span>
+              </div>
+              <div className="info-pill">
+                <Clock size={18} color="#d8ae63" />
+                <span style={{ fontSize: '0.66rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-main)' }}>
+                  Time
+                </span>
+                <span className="font-editorial" style={{ fontSize: '1.12rem', fontWeight: 600 }}>
+                  AT 10:00 AM
+                </span>
+              </div>
+            </div>
+
+            <a
+              href={cathedralMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="venue-link-card"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
+                <MapPin size={18} color="#d8ae63" />
+                <span style={{ fontSize: '0.68rem', letterSpacing: '2.5px', textTransform: 'uppercase', color: 'var(--gold-main)' }}>
+                  Cathedral
+                </span>
+              </div>
+              <h4 className="font-editorial" style={{ fontSize: '1.42rem', fontWeight: 600, color: 'var(--ivory)' }}>
+                C.S.I EPIPHANY CATHEDRAL, DORNKAL
+              </h4>
+              <span
+                style={{
+                  marginTop: 10,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  fontSize: '0.73rem',
+                  color: 'var(--gold-bright)',
+                  letterSpacing: '1px',
+                }}
+              >
+                Tap to open in Google Maps <ExternalLink size={13} />
+              </span>
+            </a>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ================= SEPARATE "TO BE SOLEMNIZED BY" BOX ================= */}
+      <section className="content-section">
+        <motion.div
+          className="blessing-card"
+          initial={{ opacity: 0, y: 40, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <span className="corner-mark tl" />
+          <span className="corner-mark tr" />
+          <span className="corner-mark bl" />
+          <span className="corner-mark br" />
+
+          <CrossSymbol size={22} />
+
+          <h3
+            className="font-editorial gold-foil"
+            style={{
+              fontSize: 'clamp(1.3rem, 5vw, 1.7rem)',
+              letterSpacing: '3px',
+              textTransform: 'uppercase',
+              marginTop: 10,
+              marginBottom: 24,
+              fontWeight: 600,
+            }}
+          >
+            To be solemnized by
+          </h3>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+            <div>
+              <h4 className="font-editorial" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--gold-bright)' }}>
+                The Rt Rev Dr K Senam Raj B.A DA DD
+              </h4>
+              <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: 3 }}>
+                Bishop in Dornakal
+              </p>
+            </div>
+
+            <span
+              style={{
+                width: 60,
+                height: 1,
+                margin: '0 auto',
+                background: 'rgba(216, 174, 99, 0.35)',
+              }}
+            />
+
+            <div>
+              <h4 className="font-editorial" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--gold-bright)' }}>
+                Rev. Silas Reginold
+              </h4>
+              <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: 3 }}>
+                Pastor, Destination Church
+              </p>
+            </div>
+
+            <span
+              style={{
+                width: 60,
+                height: 1,
+                margin: '0 auto',
+                background: 'rgba(216, 174, 99, 0.35)',
+              }}
+            />
+
+            <div>
+              <h4 className="font-editorial" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--gold-bright)' }}>
+                Rev. E. Samson
+              </h4>
+              <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginTop: 3 }}>
+                Presibuter Incharge, Nagepur
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ================= WEDDING RECEPTION PANEL ================= */}
+      <section className="content-section" style={{ paddingBottom: 92 }}>
+        <motion.div
+          className="event-panel"
+          initial={{ opacity: 0, y: 45 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1 }}
+        >
+          <div className="event-header">
             <p
               style={{
-                fontSize: '0.75rem',
+                fontSize: '0.72rem',
                 letterSpacing: '3.5px',
                 textTransform: 'uppercase',
                 color: 'var(--gold-main)',
@@ -601,52 +734,50 @@ export default function App() {
             >
               Celebration Details
             </p>
-            <h3 className="editorial-font gold-shimmer" style={{ fontSize: '1.9rem', marginTop: 6 }}>
+            <h3 className="font-editorial gold-foil" style={{ fontSize: '2.1rem', marginTop: 6, fontWeight: 600 }}>
               Wedding Reception
             </h3>
           </div>
 
-          <div className="reception-body">
-            {/* Date & Time Split Pills */}
+          <div className="event-body">
             <div className="info-strip">
               <div className="info-pill">
-                <Calendar size={18} color="#d6a85f" />
-                <span style={{ fontSize: '0.68rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-main)' }}>
+                <Calendar size={18} color="#d8ae63" />
+                <span style={{ fontSize: '0.66rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-main)' }}>
                   Date
                 </span>
-                <span className="editorial-font" style={{ fontSize: '1.05rem' }}>
-                  Wednesday, 13 January 2027
+                <span className="font-editorial" style={{ fontSize: '1.15rem', fontWeight: 600 }}>
+                  Wed, 13 Jan 2027
                 </span>
               </div>
               <div className="info-pill">
-                <Clock size={18} color="#d6a85f" />
-                <span style={{ fontSize: '0.68rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-main)' }}>
+                <Clock size={18} color="#d8ae63" />
+                <span style={{ fontSize: '0.66rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold-main)' }}>
                   Time
                 </span>
-                <span className="editorial-font" style={{ fontSize: '1.05rem' }}>
+                <span className="font-editorial" style={{ fontSize: '1.15rem', fontWeight: 600 }}>
                   11:30 AM Onwards
                 </span>
               </div>
             </div>
 
-            {/* Direct Clickable Venue Address Card -> Opens Google Maps */}
             <a
-              href={mapsUrl}
+              href={receptionMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="venue-link-card"
               onClick={(e) => e.stopPropagation()}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                <MapPin size={18} color="#d6a85f" />
-                <span style={{ fontSize: '0.7rem', letterSpacing: '2.5px', textTransform: 'uppercase', color: 'var(--gold-main)' }}>
+                <MapPin size={18} color="#d8ae63" />
+                <span style={{ fontSize: '0.68rem', letterSpacing: '2.5px', textTransform: 'uppercase', color: 'var(--gold-main)' }}>
                   Venue Address
                 </span>
               </div>
-              <h4 className="editorial-font" style={{ fontSize: '1.35rem', color: 'var(--text-light)' }}>
+              <h4 className="font-editorial" style={{ fontSize: '1.48rem', fontWeight: 600, color: 'var(--ivory)' }}>
                 Raghupathi Reddy Gardens
               </h4>
-              <p style={{ marginTop: 4, fontSize: '0.96rem', color: 'var(--text-muted)' }}>
+              <p style={{ marginTop: 4, fontSize: '0.94rem', color: 'var(--muted)' }}>
                 Navipet, Nizamabad, Telangana
               </p>
               <span
@@ -655,8 +786,8 @@ export default function App() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 6,
-                  fontSize: '0.75rem',
-                  color: 'var(--gold-light)',
+                  fontSize: '0.73rem',
+                  color: 'var(--gold-bright)',
                   letterSpacing: '1px',
                 }}
               >
@@ -664,7 +795,6 @@ export default function App() {
               </span>
             </a>
 
-            {/* Live Countdown */}
             <div className="timer-grid">
               {[
                 { label: 'Days', value: timeLeft.days },
@@ -679,7 +809,6 @@ export default function App() {
               ))}
             </div>
 
-            {/* Animated Save Date Button */}
             <motion.a
               href={calendarUrl}
               target="_blank"
